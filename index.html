@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo tạo QR Code</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 40px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: auto;
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-top: 14px;
+      margin-bottom: 8px;
+    }
+
+    textarea, select, input[type="range"] {
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      height: 100px;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      resize: vertical;
+    }
+
+    select {
+      padding: 10px;
+      font-size: 15px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      background: white;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .range-box {
+      background: #f8fafc;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .range-value {
+      margin-top: 6px;
+      font-size: 14px;
+      color: #444;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    button.secondary {
+      background: #059669;
+    }
+
+    button.secondary:hover {
+      background: #047857;
+    }
+
+    .info-box {
+      margin-top: 18px;
+      padding: 14px;
+      background: #f8fafc;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    #qrcode {
+      margin-top: 24px;
+      text-align: center;
+    }
+
+    #qrcode svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .error {
+      color: #dc2626;
+      font-weight: bold;
+    }
+
+    @media (max-width: 640px) {
+      .row {
+        grid-template-columns: 1fr;
+      }
+
+      body {
+        margin: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Demo tạo QR Code</h1>
+
+    <label for="textInput">Nhập nội dung:</label>
+    <textarea id="textInput">https://example.com</textarea>
+
+    <div class="row">
+      <div>
+        <label for="eccSelect">Mức sửa lỗi:</label>
+        <select id="eccSelect">
+          <option value="LOW">L - Low</option>
+          <option value="MEDIUM" selected>M - Medium</option>
+          <option value="QUARTILE">Q - Quartile</option>
+          <option value="HIGH">H - High</option>
+        </select>
+      </div>
+
+      <div class="range-box">
+        <label for="scaleInput">Kích thước QR:</label>
+        <input id="scaleInput" type="range" min="4" max="16" value="8">
+        <div class="range-value">Scale hiện tại: <span id="scaleValue">8</span></div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="generateBtn">Tạo QR</button>
+      <button id="downloadBtn" class="secondary">Tải SVG</button>
+    </div>
+
+    <div class="info-box" id="infoBox">
+      <div><strong>Số ký tự:</strong> <span id="charCount">0</span></div>
+      <div><strong>Mức sửa lỗi đang dùng:</strong> <span id="currentEcc">M - Medium</span></div>
+      <div><strong>Kích thước hiển thị:</strong> <span id="currentScale">8</span></div>
+    </div>
+
+    <div id="qrcode"></div>
+  </div>
+
+  <script type="module">
+    import qrcodegen from "./qrcodegen.js";
+
+    const QrCode = qrcodegen.QrCode;
+    let currentSvg = "";
+
+    function qrToSvgString(qr, border = 4, scale = 8) {
+      if (border < 0 || scale <= 0) {
+        throw new RangeError("border hoặc scale không hợp lệ");
+      }
+
+      const size = qr.size + border * 2;
+      let parts = [];
+      parts.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size * scale} ${size * scale}" shape-rendering="crispEdges">`);
+      parts.push(`<rect width="100%" height="100%" fill="#FFFFFF"/>`);
+
+      for (let y = 0; y < qr.size; y++) {
+        for (let x = 0; x < qr.size; x++) {
+          if (qr.getModule(x, y)) {
+            const rx = (x + border) * scale;
+            const ry = (y + border) * scale;
+            parts.push(`<rect x="${rx}" y="${ry}" width="${scale}" height="${scale}" fill="#000000"/>`);
+          }
+        }
+      }
+
+      parts.push(`</svg>`);
+      return parts.join("");
+    }
+
+    function getEccInfo(value) {
+      switch (value) {
+        case "LOW":
+          return { label: "L - Low", obj: QrCode.Ecc.LOW };
+        case "MEDIUM":
+          return { label: "M - Medium", obj: QrCode.Ecc.MEDIUM };
+        case "QUARTILE":
+          return { label: "Q - Quartile", obj: QrCode.Ecc.QUARTILE };
+        case "HIGH":
+          return { label: "H - High", obj: QrCode.Ecc.HIGH };
+        default:
+          return { label: "M - Medium", obj: QrCode.Ecc.MEDIUM };
+      }
+    }
+
+    function updateInfo(textLength, eccLabel, scale) {
+      document.getElementById("charCount").textContent = textLength;
+      document.getElementById("currentEcc").textContent = eccLabel;
+      document.getElementById("currentScale").textContent = scale;
+      document.getElementById("scaleValue").textContent = scale;
+    }
+
+    function generateQr() {
+      const text = document.getElementById("textInput").value.trim();
+      const eccValue = document.getElementById("eccSelect").value;
+      const scale = parseInt(document.getElementById("scaleInput").value, 10);
+      const qrContainer = document.getElementById("qrcode");
+
+      const eccInfo = getEccInfo(eccValue);
+      updateInfo(text.length, eccInfo.label, scale);
+
+      qrContainer.innerHTML = "";
+      currentSvg = "";
+
+      if (!text) {
+        qrContainer.innerHTML = "<p class='error'>Vui lòng nhập nội dung.</p>";
+        return;
+      }
+
+      try {
+        const qr = QrCode.encodeText(text, eccInfo.obj);
+        currentSvg = qrToSvgString(qr, 4, scale);
+        qrContainer.innerHTML = currentSvg;
+      } catch (error) {
+        qrContainer.innerHTML = "<p class='error'>Lỗi: " + error.message + "</p>";
+        console.error(error);
+      }
+    }
+
+    function downloadSvg() {
+      if (!currentSvg) {
+        alert("Chưa có QR để tải. Hãy tạo QR trước.");
+        return;
+      }
+
+      const blob = new Blob([currentSvg], { type: "image/svg+xml" });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "qr-code.svg";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("generateBtn").addEventListener("click", generateQr);
+    document.getElementById("downloadBtn").addEventListener("click", downloadSvg);
+
+    document.getElementById("scaleInput").addEventListener("input", () => {
+      const scale = document.getElementById("scaleInput").value;
+      document.getElementById("scaleValue").textContent = scale;
+      document.getElementById("currentScale").textContent = scale;
+    });
+
+    document.getElementById("textInput").addEventListener("input", () => {
+      const text = document.getElementById("textInput").value.trim();
+      document.getElementById("charCount").textContent = text.length;
+    });
+
+    document.getElementById("eccSelect").addEventListener("change", () => {
+      const eccLabel = getEccInfo(document.getElementById("eccSelect").value).label;
+      document.getElementById("currentEcc").textContent = eccLabel;
+    });
+
+    generateQr();
+  </script>
+</body>
+</html>
