@@ -4,178 +4,143 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Demo tạo QR Code</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f4f6f8;
-      margin: 40px;
-    }
-
-    .container {
-      max-width: 760px;
-      margin: auto;
-      background: white;
-      padding: 24px;
-      border-radius: 12px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-    }
-
-    h1 {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-
-    label {
-      display: block;
-      font-weight: bold;
-      margin-top: 14px;
-      margin-bottom: 8px;
-    }
-
-    textarea, select, input[type="range"] {
-      width: 100%;
-      box-sizing: border-box;
-    }
-
-    textarea {
-      height: 100px;
-      padding: 10px;
-      font-size: 16px;
-      border-radius: 8px;
-      border: 1px solid #ccc;
-      resize: vertical;
-    }
-
-    select {
-      padding: 10px;
-      font-size: 15px;
-      border-radius: 8px;
-      border: 1px solid #ccc;
-      background: white;
-    }
-
-    .row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-top: 10px;
-    }
-
-    .range-box {
-      background: #f8fafc;
-      border: 1px solid #e5e7eb;
-      border-radius: 10px;
-      padding: 12px;
-    }
-
-    .range-value {
-      margin-top: 6px;
-      font-size: 14px;
-      color: #444;
-    }
-
-    .actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 18px;
-    }
-
-    button {
-      padding: 10px 20px;
-      font-size: 16px;
-      background: #2563eb;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    button:hover {
-      background: #1d4ed8;
-    }
-
-    button.secondary {
-      background: #059669;
-    }
-
-    button.secondary:hover {
-      background: #047857;
-    }
-
-    .info-box {
-      margin-top: 18px;
-      padding: 14px;
-      background: #f8fafc;
-      border: 1px solid #e5e7eb;
-      border-radius: 10px;
-      font-size: 15px;
-      line-height: 1.6;
-    }
-
-    #qrcode {
-      margin-top: 24px;
-      text-align: center;
-    }
-
-    #qrcode svg {
-      max-width: 100%;
-      height: auto;
-    }
-
-    .error {
-      color: #dc2626;
-      font-weight: bold;
-    }
-
-    @media (max-width: 640px) {
-      .row {
-        grid-template-columns: 1fr;
-      }
-
-      body {
-        margin: 16px;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="container">
-    <h1>Demo tạo QR Code</h1>
+  <div class="page">
+    <div class="app-shell">
+      <header class="app-header">
+        <h1>Tạo QR Code ANTT Nhóm 4</h1>
+        <p>Tạo mã QR có tùy biến giao diện và phân tích an toàn nội dung ở mức cơ bản.Siuu.</p>
+      </header>
 
-    <label for="textInput">Nhập nội dung:</label>
-    <textarea id="textInput">https://example.com</textarea>
+      <main class="main-grid">
+        <!-- Cột trái: thao tác -->
+        <section class="panel control-panel">
+          <h2>Khung thao tác</h2>
 
-    <div class="row">
-      <div>
-        <label for="eccSelect">Mức sửa lỗi:</label>
-        <select id="eccSelect">
-          <option value="LOW">L - Low</option>
-          <option value="MEDIUM" selected>M - Medium</option>
-          <option value="QUARTILE">Q - Quartile</option>
-          <option value="HIGH">H - High</option>
-        </select>
-      </div>
+          <label for="inputType">Loại dữ liệu</label>
+          <select id="inputType">
+            <option value="text">Văn bản / URL tự do</option>
+            <option value="url">URL</option>
+            <option value="email">Email</option>
+            <option value="phone">Số điện thoại</option>
+          </select>
 
-      <div class="range-box">
-        <label for="scaleInput">Kích thước QR:</label>
-        <input id="scaleInput" type="range" min="4" max="16" value="8">
-        <div class="range-value">Scale hiện tại: <span id="scaleValue">8</span></div>
-      </div>
+          <div id="dynamicInputArea" class="field-block">
+            <label for="textInput">Nhập nội dung</label>
+            <textarea id="textInput">https://example.com</textarea>
+          </div>
+
+          <div class="grid-2">
+            <div class="card-lite">
+              <label for="eccSelect">Mức sửa lỗi</label>
+              <select id="eccSelect">
+                <option value="LOW">L - Low</option>
+                <option value="MEDIUM" selected>M - Medium</option>
+                <option value="QUARTILE">Q - Quartile</option>
+                <option value="HIGH">H - High</option>
+              </select>
+            </div>
+
+            <div class="card-lite">
+              <label for="scaleInput">Kích thước QR</label>
+              <input id="scaleInput" type="range" min="4" max="16" value="8">
+              <div class="muted-text">Scale hiện tại: <span id="scaleValue">8</span></div>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card-lite">
+              <label for="fgColor">Màu QR</label>
+              <input id="fgColor" type="color" value="#000000">
+            </div>
+
+            <div class="card-lite">
+              <label for="bgColor">Màu nền</label>
+              <input id="bgColor" type="color" value="#ffffff">
+            </div>
+
+            <div class="card-lite">
+              <label for="moduleStyle">Kiểu module</label>
+              <select id="moduleStyle">
+                <option value="square">Vuông</option>
+                <option value="rounded">Bo góc</option>
+                <option value="dots">Chấm tròn</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card-lite">
+            <label>Preset màu nhanh</label>
+            <div class="preset-buttons">
+              <button type="button" class="btn btn-gray preset-btn" data-fg="#000000" data-bg="#ffffff">Đen trắng</button>
+              <button type="button" class="btn btn-gray preset-btn" data-fg="#0f172a" data-bg="#e2e8f0">Xanh navy</button>
+              <button type="button" class="btn btn-gray preset-btn" data-fg="#6d28d9" data-bg="#f5f3ff">Tím</button>
+              <button type="button" class="btn btn-gray preset-btn" data-fg="#15803d" data-bg="#f0fdf4">Xanh lá</button>
+              <button type="button" class="btn btn-gray preset-btn" data-fg="#b91c1c" data-bg="#fef2f2">Đỏ</button>
+            </div>
+            <p class="hint">Nên chọn màu đậm trên nền sáng để mã QR dễ quét hơn.</p>
+          </div>
+
+          <div class="card-lite">
+            <label for="logoInput">Logo ở giữa (tùy chọn)</label>
+            <input id="logoInput" type="file" accept="image/*">
+            <p class="hint">Nên dùng logo nhỏ. Nếu chèn logo, nên chọn mức sửa lỗi Q hoặc H.</p>
+            <img id="logoPreview" alt="Logo preview">
+          </div>
+
+          <div class="action-row">
+            <button id="generateBtn" class="btn btn-primary">Tạo QR</button>
+          </div>
+
+          <div class="info-box" id="infoBox">
+            <div><strong>Số ký tự:</strong> <span id="charCount">0</span></div>
+            <div><strong>Mức sửa lỗi đang dùng:</strong> <span id="currentEcc">M - Medium</span></div>
+            <div><strong>Kích thước hiển thị:</strong> <span id="currentScale">8</span></div>
+            <div><strong>Màu QR:</strong> <span id="currentFg">#000000</span></div>
+            <div><strong>Màu nền:</strong> <span id="currentBg">#ffffff</span></div>
+            <div><strong>Kiểu module:</strong> <span id="currentStyle">Vuông</span></div>
+          </div>
+        </section>
+
+        <!-- Cột phải: phân tích + QR + tải -->
+        <section class="panel preview-panel">
+          <div class="security-box security-low" id="securityBox">
+            <h2>Phân tích an toàn nội dung</h2>
+            <div><strong>Loại dữ liệu:</strong> <span id="securityType">Chưa xác định</span></div>
+            <div class="risk-line">
+              <strong>Mức rủi ro:</strong>
+              <span id="riskBadge" class="risk-badge risk-low">Low</span>
+            </div>
+            <div><strong>Điểm rủi ro:</strong> <span id="riskScore">0</span></div>
+
+            <div class="analysis-group">
+              <strong>Lý do cảnh báo</strong>
+              <ul id="riskReasons">
+                <li>Chưa có phân tích.</li>
+              </ul>
+            </div>
+
+            <div class="analysis-group">
+              <strong>Khuyến nghị</strong>
+              <ul id="riskAdvice">
+                <li>Kiểm tra nội dung trước khi chia sẻ.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="qr-preview-card">
+            <h2>Mã QR được tạo</h2>
+            <div id="qrcode" class="qrcode-stage"></div>
+
+            <div class="download-wrap">
+              <button id="downloadBtn" class="btn btn-success">Tải SVG</button>
+            </div>
+          </div>
+        </section>
+      </main>
     </div>
-
-    <div class="actions">
-      <button id="generateBtn">Tạo QR</button>
-      <button id="downloadBtn" class="secondary">Tải SVG</button>
-    </div>
-
-    <div class="info-box" id="infoBox">
-      <div><strong>Số ký tự:</strong> <span id="charCount">0</span></div>
-      <div><strong>Mức sửa lỗi đang dùng:</strong> <span id="currentEcc">M - Medium</span></div>
-      <div><strong>Kích thước hiển thị:</strong> <span id="currentScale">8</span></div>
-    </div>
-
-    <div id="qrcode"></div>
   </div>
 
   <script type="module">
@@ -183,61 +148,359 @@
 
     const QrCode = qrcodegen.QrCode;
     let currentSvg = "";
+    let logoDataUrl = "";
 
-    function qrToSvgString(qr, border = 4, scale = 8) {
-      if (border < 0 || scale <= 0) {
-        throw new RangeError("border hoặc scale không hợp lệ");
+    function getInputText() {
+      const type = document.getElementById("inputType").value;
+
+      if (type === "text") return document.getElementById("textInput").value.trim();
+      if (type === "url") return document.getElementById("urlInput").value.trim();
+      if (type === "email") {
+        const email = document.getElementById("emailInput").value.trim();
+        return email ? `mailto:${email}` : "";
+      }
+      if (type === "phone") {
+        const phone = document.getElementById("phoneInput").value.trim();
+        return phone ? `tel:${phone}` : "";
+      }
+      return "";
+    }
+
+    function renderDynamicInput() {
+      const type = document.getElementById("inputType").value;
+      const area = document.getElementById("dynamicInputArea");
+
+      if (type === "text") {
+        area.innerHTML = `
+          <label for="textInput">Nhập nội dung</label>
+          <textarea id="textInput">https://example.com</textarea>
+        `;
+      } else if (type === "url") {
+        area.innerHTML = `
+          <label for="urlInput">Nhập URL</label>
+          <input type="text" id="urlInput" value="https://example.com">
+        `;
+      } else if (type === "email") {
+        area.innerHTML = `
+          <label for="emailInput">Nhập email</label>
+          <input type="email" id="emailInput" value="example@gmail.com">
+        `;
+      } else if (type === "phone") {
+        area.innerHTML = `
+          <label for="phoneInput">Nhập số điện thoại</label>
+          <input type="tel" id="phoneInput" value="0123456789">
+        `;
       }
 
+      attachDynamicInputListener();
+      updateCharCount();
+      updateSecurityAnalysis();
+    }
+
+    function attachDynamicInputListener() {
+      const type = document.getElementById("inputType").value;
+      let inputEl = null;
+
+      if (type === "text") inputEl = document.getElementById("textInput");
+      if (type === "url") inputEl = document.getElementById("urlInput");
+      if (type === "email") inputEl = document.getElementById("emailInput");
+      if (type === "phone") inputEl = document.getElementById("phoneInput");
+
+      if (inputEl) {
+        inputEl.addEventListener("input", () => {
+          updateCharCount();
+          updateSecurityAnalysis();
+        });
+      }
+    }
+
+    function updateCharCount() {
+      document.getElementById("charCount").textContent = getInputText().length;
+    }
+
+    function getEccInfo(value) {
+      switch (value) {
+        case "LOW": return { label: "L - Low", obj: QrCode.Ecc.LOW };
+        case "MEDIUM": return { label: "M - Medium", obj: QrCode.Ecc.MEDIUM };
+        case "QUARTILE": return { label: "Q - Quartile", obj: QrCode.Ecc.QUARTILE };
+        case "HIGH": return { label: "H - High", obj: QrCode.Ecc.HIGH };
+        default: return { label: "M - Medium", obj: QrCode.Ecc.MEDIUM };
+      }
+    }
+
+    function getStyleLabel(style) {
+      if (style === "square") return "Vuông";
+      if (style === "rounded") return "Bo góc";
+      if (style === "dots") return "Chấm tròn";
+      return style;
+    }
+
+    function createModuleSvg(x, y, scale, color, style, isFinder = false) {
+      if (isFinder || style === "square") {
+        return `<rect x="${x}" y="${y}" width="${scale}" height="${scale}" fill="${color}"/>`;
+      }
+      if (style === "rounded") {
+        return `<rect x="${x}" y="${y}" width="${scale}" height="${scale}" rx="${scale * 0.25}" ry="${scale * 0.25}" fill="${color}"/>`;
+      }
+      if (style === "dots") {
+        const r = scale * 0.38;
+        return `<circle cx="${x + scale / 2}" cy="${y + scale / 2}" r="${r}" fill="${color}"/>`;
+      }
+      return `<rect x="${x}" y="${y}" width="${scale}" height="${scale}" fill="${color}"/>`;
+    }
+
+    function isInFinderPattern(x, y, size) {
+      const inTopLeft = x < 7 && y < 7;
+      const inTopRight = x >= size - 7 && y < 7;
+      const inBottomLeft = x < 7 && y >= size - 7;
+      return inTopLeft || inTopRight || inBottomLeft;
+    }
+
+    function qrToSvgString(qr, options = {}) {
+      const border = options.border ?? 4;
+      const scale = options.scale ?? 8;
+      const fgColor = options.fgColor ?? "#000000";
+      const bgColor = options.bgColor ?? "#ffffff";
+      const moduleStyle = options.moduleStyle ?? "square";
+      const logoHref = options.logoHref ?? "";
+
       const size = qr.size + border * 2;
+      const pixelSize = size * scale;
+      const logoSize = logoHref ? Math.floor(pixelSize * 0.18) : 0;
+      const logoX = (pixelSize - logoSize) / 2;
+      const logoY = (pixelSize - logoSize) / 2;
+
       let parts = [];
-      parts.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size * scale} ${size * scale}" shape-rendering="crispEdges">`);
-      parts.push(`<rect width="100%" height="100%" fill="#FFFFFF"/>`);
+      parts.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${pixelSize} ${pixelSize}" shape-rendering="crispEdges">`);
+      parts.push(`<rect width="100%" height="100%" fill="${bgColor}"/>`);
 
       for (let y = 0; y < qr.size; y++) {
         for (let x = 0; x < qr.size; x++) {
           if (qr.getModule(x, y)) {
-            const rx = (x + border) * scale;
-            const ry = (y + border) * scale;
-            parts.push(`<rect x="${rx}" y="${ry}" width="${scale}" height="${scale}" fill="#000000"/>`);
+            const px = (x + border) * scale;
+            const py = (y + border) * scale;
+
+            const centerBlocked = logoHref &&
+              px + scale > logoX &&
+              px < logoX + logoSize &&
+              py + scale > logoY &&
+              py < logoY + logoSize;
+
+            if (centerBlocked) continue;
+
+            const isFinder = isInFinderPattern(x, y, qr.size);
+            parts.push(createModuleSvg(px, py, scale, fgColor, moduleStyle, isFinder));
           }
         }
+      }
+
+      if (logoHref) {
+        const pad = Math.floor(logoSize * 0.12);
+        parts.push(`<rect x="${logoX - pad}" y="${logoY - pad}" width="${logoSize + pad * 2}" height="${logoSize + pad * 2}" rx="${Math.max(8, pad)}" ry="${Math.max(8, pad)}" fill="#ffffff"/>`);
+        parts.push(`<image href="${logoHref}" x="${logoX}" y="${logoY}" width="${logoSize}" height="${logoSize}" preserveAspectRatio="xMidYMid meet"/>`);
       }
 
       parts.push(`</svg>`);
       return parts.join("");
     }
 
-    function getEccInfo(value) {
-      switch (value) {
-        case "LOW":
-          return { label: "L - Low", obj: QrCode.Ecc.LOW };
-        case "MEDIUM":
-          return { label: "M - Medium", obj: QrCode.Ecc.MEDIUM };
-        case "QUARTILE":
-          return { label: "Q - Quartile", obj: QrCode.Ecc.QUARTILE };
-        case "HIGH":
-          return { label: "H - High", obj: QrCode.Ecc.HIGH };
-        default:
-          return { label: "M - Medium", obj: QrCode.Ecc.MEDIUM };
-      }
+    function isUrl(text) {
+      return /^https?:\/\/.+/i.test(text);
     }
 
-    function updateInfo(textLength, eccLabel, scale) {
+    function isEmail(text) {
+      return /^mailto:/i.test(text) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text);
+    }
+
+    function isPhone(text) {
+      return /^tel:/i.test(text) || /^[0-9+\-\s()]{8,}$/.test(text);
+    }
+
+    function isWifi(text) {
+      return /^WIFI:/i.test(text);
+    }
+
+    function detectType(text) {
+      if (!text) return "Rỗng";
+      if (isWifi(text)) return "Wi-Fi";
+      if (isUrl(text)) return "URL";
+      if (isEmail(text)) return "Email";
+      if (isPhone(text)) return "Số điện thoại";
+      return "Văn bản";
+    }
+
+    function analyzeSecurity(text) {
+      const reasons = [];
+      const advice = [];
+      let score = 0;
+      const type = detectType(text);
+
+      if (!text) {
+        return {
+          type: "Rỗng",
+          score: 0,
+          level: "Low",
+          reasons: ["Chưa có nội dung để phân tích."],
+          advice: ["Nhập nội dung trước khi tạo QR."]
+        };
+      }
+
+      if (type === "URL") {
+        reasons.push("Nội dung là URL, cần kiểm tra đích đến trước khi chia sẻ hoặc mở.");
+        score += 1;
+
+        if (/^http:\/\//i.test(text)) {
+          score += 2;
+          reasons.push("URL sử dụng HTTP, không phải HTTPS.");
+        }
+
+        if (/https?:\/\/(\d{1,3}\.){3}\d{1,3}/i.test(text)) {
+          score += 2;
+          reasons.push("URL sử dụng địa chỉ IP trực tiếp thay vì tên miền.");
+        }
+
+        if (/bit\.ly|tinyurl\.com|t\.co|goo\.gl|shorturl|cutt\.ly|rb\.gy/i.test(text)) {
+          score += 2;
+          reasons.push("URL có dấu hiệu dùng dịch vụ rút gọn liên kết.");
+        }
+
+        if (/login|verify|update|secure|confirm|bank|account|password/i.test(text)) {
+          score += 2;
+          reasons.push("URL chứa từ khóa thường xuất hiện trong các kịch bản lừa đảo.");
+        }
+
+        try {
+          const url = new URL(text);
+          const hostname = url.hostname;
+
+          if (hostname.length > 30) {
+            score += 1;
+            reasons.push("Tên miền khá dài, cần kiểm tra kỹ.");
+          }
+
+          const dashCount = (hostname.match(/-/g) || []).length;
+          if (dashCount >= 2) {
+            score += 1;
+            reasons.push("Tên miền có nhiều dấu gạch nối, có thể gây nhầm lẫn.");
+          }
+
+          const subdomainCount = hostname.split(".").length - 2;
+          if (subdomainCount >= 2) {
+            score += 1;
+            reasons.push("URL có nhiều subdomain.");
+          }
+        } catch {
+          score += 2;
+          reasons.push("URL có định dạng bất thường hoặc không hợp lệ.");
+        }
+
+        advice.push("Chỉ chia sẻ URL khi đã kiểm tra kỹ tên miền.");
+        advice.push("Ưu tiên dùng HTTPS thay vì HTTP.");
+        advice.push("Không nên mở hoặc phát tán URL đáng ngờ.");
+      }
+
+      const sensitivePatterns = [
+        { regex: /password\s*=|passwd\s*=|pwd\s*=/i, label: "Có dấu hiệu chứa mật khẩu." },
+        { regex: /token\s*=|access_token|refresh_token/i, label: "Có dấu hiệu chứa token." },
+        { regex: /apikey|api_key|secret/i, label: "Có dấu hiệu chứa API key hoặc secret." },
+        { regex: /^WIFI:/i, label: "Có cấu hình Wi-Fi, có thể chứa tên mạng và mật khẩu." },
+        { regex: /bearer\s+[a-z0-9\-_\.]+/i, label: "Có dấu hiệu chứa bearer token." }
+      ];
+
+      let sensitiveFound = false;
+      for (const item of sensitivePatterns) {
+        if (item.regex.test(text)) {
+          score += 3;
+          reasons.push(item.label);
+          sensitiveFound = true;
+        }
+      }
+
+      if (sensitiveFound) {
+        advice.push("Không nên chia sẻ công khai QR chứa dữ liệu nhạy cảm.");
+        advice.push("Xem xét loại bỏ mật khẩu, token hoặc secret khỏi nội dung QR.");
+      }
+
+      if (text.length > 300) {
+        score += 1;
+        reasons.push("Nội dung khá dài, cần kiểm tra lại xem có đang nhúng quá nhiều dữ liệu hay không.");
+      }
+
+      if (type === "Email") {
+        advice.push("Tránh nhúng thông tin cá nhân không cần thiết vào QR.");
+      }
+
+      if (type === "Số điện thoại") {
+        advice.push("Cân nhắc trước khi chia sẻ QR chứa số điện thoại cá nhân.");
+      }
+
+      if (reasons.length === 0) {
+        reasons.push("Chưa phát hiện dấu hiệu rủi ro nổi bật.");
+        advice.push("Vẫn nên kiểm tra nội dung trước khi chia sẻ.");
+      }
+
+      let level = "Low";
+      if (score >= 6) level = "High";
+      else if (score >= 3) level = "Medium";
+
+      return { type, score, level, reasons, advice };
+    }
+
+    function updateSecurityAnalysis() {
+      const text = getInputText();
+      const result = analyzeSecurity(text);
+
+      document.getElementById("securityType").textContent = result.type;
+      document.getElementById("riskScore").textContent = result.score;
+
+      const badge = document.getElementById("riskBadge");
+      badge.textContent = result.level;
+      badge.className = "risk-badge";
+      const box = document.getElementById("securityBox");
+      box.className = "security-box";
+
+      if (result.level === "Low") {
+        badge.classList.add("risk-low");
+        box.classList.add("security-low");
+      } else if (result.level === "Medium") {
+        badge.classList.add("risk-medium");
+        box.classList.add("security-medium");
+      } else {
+        badge.classList.add("risk-high");
+        box.classList.add("security-high");
+      }
+
+      document.getElementById("riskReasons").innerHTML =
+        result.reasons.map(item => `<li>${item}</li>`).join("");
+
+      document.getElementById("riskAdvice").innerHTML =
+        result.advice.map(item => `<li>${item}</li>`).join("");
+    }
+
+    function updateInfo(textLength, eccLabel, scale, fgColor, bgColor, styleLabel) {
       document.getElementById("charCount").textContent = textLength;
       document.getElementById("currentEcc").textContent = eccLabel;
       document.getElementById("currentScale").textContent = scale;
       document.getElementById("scaleValue").textContent = scale;
+      document.getElementById("currentFg").textContent = fgColor;
+      document.getElementById("currentBg").textContent = bgColor;
+      document.getElementById("currentStyle").textContent = styleLabel;
     }
 
     function generateQr() {
-      const text = document.getElementById("textInput").value.trim();
+      const text = getInputText();
       const eccValue = document.getElementById("eccSelect").value;
       const scale = parseInt(document.getElementById("scaleInput").value, 10);
+      const fgColor = document.getElementById("fgColor").value;
+      const bgColor = document.getElementById("bgColor").value;
+      const moduleStyle = document.getElementById("moduleStyle").value;
       const qrContainer = document.getElementById("qrcode");
 
       const eccInfo = getEccInfo(eccValue);
-      updateInfo(text.length, eccInfo.label, scale);
+      const styleLabel = getStyleLabel(moduleStyle);
+
+      updateInfo(text.length, eccInfo.label, scale, fgColor, bgColor, styleLabel);
+      updateSecurityAnalysis();
 
       qrContainer.innerHTML = "";
       currentSvg = "";
@@ -249,7 +512,14 @@
 
       try {
         const qr = QrCode.encodeText(text, eccInfo.obj);
-        currentSvg = qrToSvgString(qr, 4, scale);
+        currentSvg = qrToSvgString(qr, {
+          border: 4,
+          scale,
+          fgColor,
+          bgColor,
+          moduleStyle,
+          logoHref: logoDataUrl
+        });
         qrContainer.innerHTML = currentSvg;
       } catch (error) {
         qrContainer.innerHTML = "<p class='error'>Lỗi: " + error.message + "</p>";
@@ -268,7 +538,7 @@
 
       const a = document.createElement("a");
       a.href = url;
-      a.download = "qr-code.svg";
+      a.download = "qr-code-styled.svg";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -285,16 +555,56 @@
       document.getElementById("currentScale").textContent = scale;
     });
 
-    document.getElementById("textInput").addEventListener("input", () => {
-      const text = document.getElementById("textInput").value.trim();
-      document.getElementById("charCount").textContent = text.length;
-    });
-
     document.getElementById("eccSelect").addEventListener("change", () => {
-      const eccLabel = getEccInfo(document.getElementById("eccSelect").value).label;
-      document.getElementById("currentEcc").textContent = eccLabel;
+      document.getElementById("currentEcc").textContent =
+        getEccInfo(document.getElementById("eccSelect").value).label;
     });
 
+    document.getElementById("moduleStyle").addEventListener("change", () => {
+      document.getElementById("currentStyle").textContent =
+        getStyleLabel(document.getElementById("moduleStyle").value);
+    });
+
+    document.getElementById("fgColor").addEventListener("input", () => {
+      document.getElementById("currentFg").textContent = document.getElementById("fgColor").value;
+    });
+
+    document.getElementById("bgColor").addEventListener("input", () => {
+      document.getElementById("currentBg").textContent = document.getElementById("bgColor").value;
+    });
+
+    document.getElementById("inputType").addEventListener("change", renderDynamicInput);
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById("fgColor").value = btn.dataset.fg;
+        document.getElementById("bgColor").value = btn.dataset.bg;
+        document.getElementById("currentFg").textContent = btn.dataset.fg;
+        document.getElementById("currentBg").textContent = btn.dataset.bg;
+      });
+    });
+
+    document.getElementById("logoInput").addEventListener("change", (event) => {
+      const file = event.target.files[0];
+      const preview = document.getElementById("logoPreview");
+
+      if (!file) {
+        logoDataUrl = "";
+        preview.style.display = "none";
+        preview.src = "";
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        logoDataUrl = e.target.result;
+        preview.src = logoDataUrl;
+        preview.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    });
+
+    renderDynamicInput();
     generateQr();
   </script>
 </body>
